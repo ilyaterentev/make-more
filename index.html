@@ -3,6 +3,15 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script>
+    // The main URL opens at the top even when the browser remembers a prior scroll position.
+    if (!location.hash) {
+      history.scrollRestoration = "manual";
+      window.addEventListener("pageshow", () => {
+        if (!location.hash) window.scrollTo({ top: 0, behavior: "instant" });
+      });
+    }
+  </script>
   <meta name="theme-color" content="#0D0D0D">
   <title>MAKE MORE — Creative Video Production</title>
   <meta name="description" content="Креативное сопровождение и видеопродакшен полного цикла для ресторанных проектов.">
